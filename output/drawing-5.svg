@@ -1,0 +1,539 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Sky & Sun Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#140b2d"/>
+      <stop offset="30%" stop-color="#2a1447"/>
+      <stop offset="55%" stop-color="#561a48"/>
+      <stop offset="72%" stop-color="#932b43"/>
+      <stop offset="84%" stop-color="#cf4b34"/>
+      <stop offset="93%" stop-color="#ea7a38"/>
+      <stop offset="100%" stop-color="#fbc467"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6cc" stop-opacity="1"/>
+      <stop offset="25%" stop-color="#fdbb51" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#ea5a36" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#932b43" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Mountain Gradients -->
+    <linearGradient id="farPeakLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fca879"/>
+      <stop offset="60%" stop-color="#b04358"/>
+      <stop offset="100%" stop-color="#461e47"/>
+    </linearGradient>
+
+    <linearGradient id="farPeakShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c2253"/>
+      <stop offset="100%" stop-color="#1e1035"/>
+    </linearGradient>
+
+    <linearGradient id="midMountainLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f39169"/>
+      <stop offset="50%" stop-color="#9a3459"/>
+      <stop offset="100%" stop-color="#3b1d4a"/>
+    </linearGradient>
+
+    <linearGradient id="midMountainShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#361743"/>
+      <stop offset="100%" stop-color="#130d28"/>
+    </linearGradient>
+
+    <!-- Snow Slope Gradients -->
+    <linearGradient id="snowSlopeLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbd6b0"/>
+      <stop offset="40%" stop-color="#db868e"/>
+      <stop offset="80%" stop-color="#69578c"/>
+      <stop offset="100%" stop-color="#373163"/>
+    </linearGradient>
+
+    <linearGradient id="foreSnowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#555085"/>
+      <stop offset="40%" stop-color="#2d2654"/>
+      <stop offset="100%" stop-color="#13102b"/>
+    </linearGradient>
+
+    <!-- Cabin Gradients -->
+    <linearGradient id="woodFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#422219"/>
+      <stop offset="100%" stop-color="#1d0c08"/>
+    </linearGradient>
+    <linearGradient id="woodSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c140e"/>
+      <stop offset="100%" stop-color="#0f0503"/>
+    </linearGradient>
+
+    <!-- Roof Snow Gradients -->
+    <linearGradient id="roofSnowSun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0dc"/>
+      <stop offset="40%" stop-color="#fcd2bb"/>
+      <stop offset="85%" stop-color="#a47b9c"/>
+      <stop offset="100%" stop-color="#554470"/>
+    </linearGradient>
+    
+    <linearGradient id="roofSnowShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7e749e"/>
+      <stop offset="50%" stop-color="#473a67"/>
+      <stop offset="100%" stop-color="#21183c"/>
+    </linearGradient>
+
+    <!-- Window Glow System -->
+    <filter id="glowExp" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="35" result="blur3"/>
+      <feGaussianBlur stdDeviation="15" result="blur2"/>
+      <feGaussianBlur stdDeviation="5" result="blur1"/>
+      <feMerge>
+        <feMergeNode in="blur3"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="indoorLight" cx="45%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#fff3a1"/>
+      <stop offset="55%" stop-color="#fca425"/>
+      <stop offset="85%" stop-color="#d84f09"/>
+      <stop offset="100%" stop-color="#591300"/>
+    </radialGradient>
+
+    <radialGradient id="snowGlowPool" cx="50%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fed67c" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#ea7f2c" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#932d4e" stop-opacity="0.35"/>
+      <stop offset="80%" stop-color="#40255c" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#1e183d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Smoke Gradient & Filter -->
+    <linearGradient id="smokeGrad" x1="0%" y1="100%" x2="30%" y2="0%">
+      <stop offset="0%" stop-color="#fcd39f" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#caa0ab" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#6d5c80" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#2a2040" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="smokeBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <!-- Tree Gradients -->
+    <linearGradient id="treeShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b1c31"/>
+      <stop offset="100%" stop-color="#0a0a14"/>
+    </linearGradient>
+    <linearGradient id="treeSnow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fad4be"/>
+      <stop offset="50%" stop-color="#8f7fa4"/>
+      <stop offset="100%" stop-color="#3d3759"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= BACKGROUND SKY ================= -->
+  <rect width="1024" height="1024" fill="url(#skyGrad)"/>
+
+  <!-- Sunset Sun Glow & Orb -->
+  <circle cx="580" cy="460" r="280" fill="url(#sunGlow)"/>
+  <circle cx="580" cy="460" r="48" fill="#fff7db" opacity="0.95" filter="url(#softGlow)"/>
+
+  <!-- High Cirrus / Sunset Clouds -->
+  <path d="M0,280 Q160,260 380,290 T800,270 Q930,280 1024,260 L1024,340 Q850,370 650,330 T200,350 Q80,330 0,340 Z" fill="#b03e5c" opacity="0.25" filter="url(#smokeBlur)"/>
+  <path d="M120,200 Q320,180 540,210 T950,190 L1024,200 L1024,230 Q780,240 520,225 T80,230 Z" fill="#fca879" opacity="0.2" filter="url(#smokeBlur)"/>
+
+  <!-- ================= FAR BACKGROUND PEAKS ================= -->
+  <!-- Far Left Peak -->
+  <polygon points="0,520 80,360 210,480" fill="url(#farPeakShadow)"/>
+  <polygon points="80,360 210,480 140,510" fill="url(#farPeakLight)"/>
+
+  <!-- Colossal Center-Left Peak (Behind Sun Side) -->
+  <polygon points="120,530 310,240 450,490" fill="url(#farPeakShadow)"/>
+  <polygon points="310,240 450,490 530,520 400,360" fill="url(#farPeakLight)"/>
+  <!-- Mountain facet details -->
+  <polygon points="310,240 370,380 340,480 310,440" fill="#dc6b5d" opacity="0.6"/>
+
+  <!-- Colossal Sharp Peak (Center Right, catching brilliant sun rim) -->
+  <polygon points="420,510 575,190 730,470" fill="url(#farPeakShadow)"/>
+  <polygon points="575,190 620,330 730,470 700,500" fill="url(#farPeakLight)"/>
+  <!-- Sub-ridge edge -->
+  <path d="M575,190 Q570,300 520,410 L590,480 Q610,340 575,190 Z" fill="#fca879" opacity="0.7"/>
+
+  <!-- Far Right Peaks -->
+  <polygon points="680,480 840,270 980,500" fill="url(#farPeakShadow)"/>
+  <polygon points="840,270 980,500 1024,510 930,370" fill="url(#farPeakLight)"/>
+  <polygon points="840,270 870,390 820,480" fill="#e77459" opacity="0.5"/>
+
+  <!-- Atmosphere haze over far mountains -->
+  <rect y="420" width="1024" height="150" fill="url(#skyGrad)" opacity="0.28" style="mix-blend-mode: screen;"/>
+
+  <!-- ================= MIDGROUND MOUNTAINS & RIDGES ================= -->
+  <!-- Jagged Mid-Mountain Left -->
+  <path d="M-20,580 L110,420 L260,560 L380,430 L540,580 L-20,600 Z" fill="url(#midMountainShadow)"/>
+  <polygon points="110,420 260,560 190,570" fill="url(#midMountainLight)"/>
+  <polygon points="380,430 450,510 540,580 470,590" fill="url(#midMountainLight)"/>
+
+  <!-- Snow Fields on Mid Peaks -->
+  <path d="M110,420 Q150,470 170,520 Q130,480 110,420 Z" fill="#ffd1ab" opacity="0.7"/>
+  <path d="M380,430 Q420,480 440,520 Q400,470 380,430 Z" fill="#ffd1ab" opacity="0.7"/>
+
+  <!-- Mid-Right Massive Ridge -->
+  <path d="M480,590 L670,350 L890,560 L1040,430 L1040,640 L480,640 Z" fill="url(#midMountainShadow)"/>
+  <polygon points="670,350 780,460 890,560 810,580" fill="url(#midMountainLight)"/>
+  <polygon points="1040,430 990,500 1040,560" fill="url(#midMountainLight)"/>
+  <path d="M670,350 Q720,410 740,480 Q690,440 670,350 Z" fill="#ffc8a2" opacity="0.8"/>
+
+  <!-- Midground Pine Forest Silhouette Bands -->
+  <g fill="#171226">
+    <path d="M0,610 Q140,590 320,620 T680,600 T1024,590 L1024,670 L0,670 Z"/>
+    <!-- Tiny forest edge serrations -->
+    <path d="M20,608 l5,-16 l5,16 l6,-20 l6,20 l8,-15 l8,15 l10,-22 l7,22 l12,-18 l8,18 
+             M140,600 l6,-18 l6,18 l8,-24 l7,24 l12,-16 l7,16 
+             M250,610 l7,-20 l7,20 l6,-15 l6,15 l10,-26 l8,26 
+             M420,605 l8,-22 l6,22 l10,-17 l6,17 l8,-25 l7,25 
+             M580,598 l7,-20 l8,20 l12,-25 l7,25 l7,-15 l6,15 
+             M720,595 l9,-22 l8,22 l6,-18 l7,18 l11,-26 l8,26
+             M880,588 l7,-21 l7,21 l10,-17 l8,17 l7,-25 l6,25" stroke="#171226" stroke-width="2"/>
+  </g>
+
+  <!-- Atmospheric mist layer between mid and foreground -->
+  <path d="M0,640 Q300,590 600,630 T1024,615 L1024,680 L0,680 Z" fill="#a45267" opacity="0.3" filter="url(#smokeBlur)"/>
+
+  <!-- ================= FOREGROUND SNOW HILLS ================= -->
+  <!-- Left Rolling Slope -->
+  <path d="M-40,650 Q180,620 420,710 Q240,790 -40,840 Z" fill="url(#snowSlopeLight)"/>
+  <!-- Main Slope Supporting Cabin & Spanning Width -->
+  <path d="M0,710 Q280,660 580,720 Q840,770 1040,690 L1040,1040 L0,1040 Z" fill="url(#snowSlopeLight)"/>
+  
+  <!-- Shadow side / Underside of slopes -->
+  <path d="M0,770 Q350,710 650,800 Q880,850 1040,760 L1040,1040 L0,1040 Z" fill="url(#foreSnowGrad)"/>
+  <path d="M-20,890 Q220,810 510,870 Q760,910 1040,840 L1040,1040 L-20,1040 Z" fill="#18132d"/>
+
+  <!-- Gentle drift lines on snow -->
+  <path d="M120,770 Q320,730 520,780" stroke="#f6a287" stroke-width="4" fill="none" opacity="0.4" filter="url(#softGlow)"/>
+  <path d="M480,830 Q740,840 980,770" stroke="#251f45" stroke-width="7" fill="none" opacity="0.8"/>
+  <path d="M-20,850 Q280,810 620,875" stroke="#2a234e" stroke-width="6" fill="none" opacity="0.7"/>
+
+  <!-- ================= THE CABIN ================= -->
+  <g id="cabin" transform="translate(60, -10)">
+    <!-- Cabin Ground Ambient Shadow -->
+    <ellipse cx="490" cy="795" rx="190" ry="35" fill="#090611" opacity="0.85"/>
+
+    <!-- Chimney & Smoke (Drawn behind roof peak) -->
+    <!-- Smoke Plume -->
+    <path d="M545,550 Q540,500 565,450 Q595,390 575,330 Q550,260 610,190 Q655,140 640,80" 
+          fill="none" stroke="url(#smokeGrad)" stroke-width="32" stroke-linecap="round" filter="url(#smokeBlur)"/>
+    <path d="M547,540 Q555,470 580,420 Q615,360 595,300 Q570,230 635,160" 
+          fill="none" stroke="url(#smokeGrad)" stroke-width="16" stroke-linecap="round" filter="url(#smokeBlur)"/>
+
+    <!-- Stone Chimney Body -->
+    <polygon points="530,550 562,544 565,630 532,635" fill="#20181c"/>
+    <polygon points="527,550 532,635 522,635 518,552" fill="#140f12"/>
+    <!-- Snow Cap on Chimney -->
+    <path d="M520,551 Q545,542 570,547 Q575,556 565,558 Q545,555 523,560 Z" fill="#e8d3cb"/>
+
+    <!-- MAIN CABIN BODY -->
+    <!-- Front Wall (Faces Viewer & Window) -->
+    <polygon points="360,670 515,640 515,775 360,800" fill="url(#woodFront)"/>
+    <!-- Side Wall (Faces Right, receding) -->
+    <polygon points="515,640 625,665 625,765 515,775" fill="url(#woodSide)"/>
+    <!-- Triangular Gable (Front) -->
+    <polygon points="360,670 515,640 435,570" fill="#321711"/>
+
+    <!-- Horizontal Log Texture Details (Front) -->
+    <path d="M360,690 L515,662 M360,712 L515,684 M360,734 L515,706 M360,756 L515,728 M360,778 L515,750" 
+          stroke="#130806" stroke-width="2.5" opacity="0.75"/>
+    <!-- Log Ends / Corner Notches -->
+    <g fill="#180a07">
+      <ellipse cx="360" cy="672" rx="4" ry="6"/>
+      <ellipse cx="360" cy="693" rx="4" ry="6"/>
+      <ellipse cx="360" cy="715" rx="4" ry="6"/>
+      <ellipse cx="360" cy="737" rx="4" ry="6"/>
+      <ellipse cx="360" cy="759" rx="4" ry="6"/>
+      <ellipse cx="360" cy="781" rx="4" ry="6"/>
+    </g>
+
+    <!-- Side Wall Chinking & Door -->
+    <path d="M515,668 L625,690 M515,694 L625,713 M515,721 L625,738 M515,748 L625,760" 
+          stroke="#090302" stroke-width="2" opacity="0.8"/>
+    <!-- Side Door -->
+    <polygon points="545,675 585,684 585,767 545,760" fill="#120705"/>
+    <path d="M545,675 L585,684 L585,767 L545,760 Z" stroke="#2a1610" stroke-width="2" fill="none"/>
+    <circle cx="552" cy="723" r="2" fill="#cd8a38"/>
+
+    <!-- Warm Porch / Door Eaves Snow -->
+    <path d="M538,676 Q565,673 592,683 Q580,689 540,684 Z" fill="#c3a7b8"/>
+
+    <!-- GLOWING WINDOW (The Focal Heart) -->
+    <!-- Window Outer Wooden Frame -->
+    <rect x="390" y="668" width="85" height="72" rx="3" fill="#180904" transform="skewY(-6)"/>
+    
+    <!-- Deep Warm Light Spill from inside onto frame -->
+    <rect x="394" y="672" width="77" height="64" rx="2" fill="#ea580c" transform="skewY(-6)"/>
+    <!-- Radiant Inner Glow Window Pane -->
+    <rect x="396" y="674" width="73" height="60" rx="2" fill="url(#indoorLight)" transform="skewY(-6)" filter="url(#glowExp)"/>
+    
+    <!-- Golden Window Muntins / Grids (Crossbars) -->
+    <g stroke="#3a1300" stroke-width="3" opacity="0.85" transform="skewY(-6)">
+      <!-- Vertical divider -->
+      <line x1="432" y1="673" x2="432" y2="735"/>
+      <!-- Horizontal dividers -->
+      <line x1="395" y1="694" x2="470" y2="694"/>
+      <line x1="395" y1="714" x2="470" y2="714"/>
+    </g>
+    <!-- Cozy Silhouette inside window (Curtains & Plant/Kettle) -->
+    <path d="M396,674 Q408,690 401,714 L396,714 Z" fill="#4d1600" opacity="0.6" transform="skewY(-6)"/>
+    <path d="M469,674 Q457,690 464,714 L469,714 Z" fill="#4d1600" opacity="0.6" transform="skewY(-6)"/>
+    <path d="M438,734 C438,726 448,726 448,734 Z" fill="#320e00" opacity="0.7" transform="skewY(-6)"/>
+
+    <!-- Small Attic Window (Warm dot) -->
+    <polygon points="432,602 444,600 444,614 432,616" fill="url(#indoorLight)" filter="url(#softGlow)"/>
+
+    <!-- Window Sill & Snow on Sill -->
+    <path d="M386,747 L478,733 L480,739 L388,753 Z" fill="#1a0c07"/>
+    <path d="M386,747 Q432,737 480,735 Q475,744 430,747 Q390,750 386,747 Z" fill="#fff1e0"/>
+
+    <!-- ROOF WITH HEAVY PILLOWS OF SNOW -->
+    <!-- Roof Structure Base Shadow -->
+    <polygon points="435,565 330,665 350,680 435,585 625,625 615,610" fill="#12080f"/>
+
+    <!-- Left (Sunlit / Front Facing) Roof Slope Snow -->
+    <path d="M435,550 
+             Q380,605 325,665 
+             C325,680 345,690 365,680 
+             C385,670 405,685 430,675 
+             C450,665 475,675 500,660 
+             C520,650 535,660 545,645 
+             L435,550 Z" 
+          fill="url(#roofSnowSun)"/>
+
+    <!-- Right (Shadow Facing) Roof Slope Snow -->
+    <path d="M435,550 
+             L640,610 
+             C648,620 645,635 635,635 
+             C615,635 600,645 580,640 
+             C560,635 550,650 540,645 
+             L435,550 Z" 
+          fill="url(#roofSnowShade)"/>
+
+    <!-- Volumetric Crest of Snow along Ridge Beam -->
+    <path d="M432,548 Q535,578 640,608 Q540,586 432,554 Z" fill="#fff7ed"/>
+
+    <!-- Soft Icicles hanging from eaves -->
+    <path d="M345,680 L348,698 L351,680 
+             M375,676 L378,702 L382,676
+             M410,677 L412,693 L415,677
+             M445,668 L447,688 L450,668
+             M480,663 L482,678 L485,663
+             M525,650 L527,668 L530,650
+             M570,642 L572,656 L575,642
+             M610,634 L612,646 L614,634" 
+          stroke="#ffeedd" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  </g>
+
+  <!-- ================= LIGHT CAST ON GROUND SNOW ================= -->
+  <!-- Huge warm radiant glow pooling from the cabin window over the snow drifts -->
+  <ellipse cx="490" cy="780" rx="140" ry="60" fill="url(#snowGlowPool)" style="mix-blend-mode: screen;"/>
+  <polygon points="455,730 330,830 570,860 520,740" fill="url(#snowGlowPool)" style="mix-blend-mode: screen;"/>
+
+  <!-- Path / Footprints in Snow to the Cabin -->
+  <g fill="#1f1837" opacity="0.75">
+    <!-- Pairs of soft, shadowed footsteps curving toward door -->
+    <ellipse cx="610" cy="800" rx="7" ry="4" transform="rotate(-15 610 800)"/>
+    <ellipse cx="625" cy="806" rx="6" ry="3.5" transform="rotate(-20 625 806)"/>
+    <!-- Highlight on edge of step -->
+    <path d="M605,798 Q612,796 617,799" stroke="#ea8758" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+    <ellipse cx="645" cy="835" rx="9" ry="5" transform="rotate(-25 645 835)"/>
+    <ellipse cx="663" cy="843" rx="8" ry="4.5" transform="rotate(-30 663 843)"/>
+    <path d="M638,832 Q647,830 654,834" stroke="#d56c5c" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+    <ellipse cx="695" cy="880" rx="12" ry="6" transform="rotate(-30 695 880)"/>
+    <ellipse cx="718" cy="892" rx="11" ry="5.5" transform="rotate(-35 718 892)"/>
+    <path d="M686,876 Q698,874 707,879" stroke="#a04d6e" stroke-width="2" fill="none" opacity="0.4"/>
+
+    <ellipse cx="765" cy="940" rx="15" ry="7" transform="rotate(-35 765 940)"/>
+    <ellipse cx="792" cy="956" rx="14" ry="6.5" transform="rotate(-40 792 956)"/>
+
+    <ellipse cx="850" cy="1010" rx="18" ry="8" transform="rotate(-35 850 1010)"/>
+    <ellipse cx="882" cy="1028" rx="17" ry="7.5" transform="rotate(-40 882 1028)"/>
+  </g>
+
+  <!-- ================= FOREGROUND PINE TREES (HEAVY WITH SNOW) ================= -->
+  
+  <!-- Helper macro-like structure for deep layered pine trees -->
+  
+  <!-- Left Majestic Framing Pine (Tall, in front of sunset) -->
+  <g id="bigPineLeft" transform="translate(110, 480)">
+    <!-- Trunk -->
+    <rect x="-10" y="240" width="20" height="90" fill="#100a12"/>
+    
+    <!-- Tier 7 (Bottom) -->
+    <path d="M0,190 L-130,280 Q-70,260 0,265 Q70,260 130,280 Z" fill="url(#treeShadow)"/>
+    <path d="M-125,275 Q-60,240 0,245 Q60,240 125,275 Q90,250 0,252 Q-90,250 -125,275 Z" fill="url(#treeSnow)"/>
+    <path d="M-90,260 Q0,235 90,260 Q40,242 0,244 Q-40,242 -90,260 Z" fill="#fde3cf"/>
+
+    <!-- Tier 6 -->
+    <path d="M0,150 L-115,230 Q-60,212 0,217 Q60,212 115,230 Z" fill="url(#treeShadow)"/>
+    <path d="M-110,226 Q-50,195 0,200 Q50,195 110,226 Q75,205 0,207 Q-75,205 -110,226 Z" fill="url(#treeSnow)"/>
+    <path d="M-80,212 Q0,190 80,212 Q35,196 0,197 Q-35,196 -80,212 Z" fill="#fde3cf"/>
+
+    <!-- Tier 5 -->
+    <path d="M0,110 L-100,180 Q-50,165 0,170 Q50,165 100,180 Z" fill="url(#treeShadow)"/>
+    <path d="M-95,176 Q-45,150 0,154 Q45,150 95,176 Q65,158 0,160 Q-65,158 -95,176 Z" fill="url(#treeSnow)"/>
+    <path d="M-65,164 Q0,145 65,164 Q30,150 0,151 Q-30,150 -65,164 Z" fill="#fde3cf"/>
+
+    <!-- Tier 4 -->
+    <path d="M0,70 L-85,135 Q-40,120 0,125 Q40,120 85,135 Z" fill="url(#treeShadow)"/>
+    <path d="M-80,132 Q-40,108 0,112 Q40,108 80,132 Q55,116 0,118 Q-55,116 -80,132 Z" fill="url(#treeSnow)"/>
+    <path d="M-55,122 Q0,104 55,122 Q25,110 0,111 Q-25,110 -55,122 Z" fill="#fde3cf"/>
+
+    <!-- Tier 3 -->
+    <path d="M0,35 L-65,90 Q-30,78 0,82 Q30,78 65,90 Z" fill="url(#treeShadow)"/>
+    <path d="M-60,88 Q-30,68 0,72 Q30,68 60,88 Q40,75 0,76 Q-40,75 -60,88 Z" fill="url(#treeSnow)"/>
+    <path d="M-40,80 Q0,65 40,80 Q18,70 0,71 Q-18,70 -40,80 Z" fill="#ffebd9"/>
+
+    <!-- Tier 2 -->
+    <path d="M0,5 L-45,50 Q-20,40 0,44 Q20,40 45,50 Z" fill="url(#treeShadow)"/>
+    <path d="M-40,48 Q-20,32 0,35 Q20,32 40,48 Q25,38 0,39 Q-25,38 -40,48 Z" fill="url(#treeSnow)"/>
+
+    <!-- Tier 1 (Top Cap) -->
+    <path d="M0,-25 L-25,15 Q0,8 25,15 Z" fill="url(#treeShadow)"/>
+    <path d="M0,-28 Q15,0 24,14 Q0,6 -24,14 Q-12,0 0,-28 Z" fill="#fff2e2"/>
+  </g>
+
+  <!-- Far Left Secondary Pine (Smaller, recessed) -->
+  <g transform="translate(18, 550) scale(0.65)">
+    <!-- Trunk -->
+    <rect x="-8" y="240" width="16" height="70" fill="#0d0810"/>
+    <!-- Foliage Tiers -->
+    <path d="M0,170 L-110,250 Q0,230 110,250 Z" fill="#140f1f"/>
+    <path d="M-105,245 Q0,215 105,245 Q0,225 -105,245 Z" fill="#9d7fa1"/>
+    <path d="M0,120 L-90,195 Q0,180 90,195 Z" fill="#140f1f"/>
+    <path d="M-85,190 Q0,165 85,190 Q0,172 -85,190 Z" fill="#ba9bb3"/>
+    <path d="M0,70 L-70,140 Q0,125 70,140 Z" fill="#140f1f"/>
+    <path d="M-65,136 Q0,115 65,136 Q0,120 -65,136 Z" fill="#d9b8be"/>
+    <path d="M0,20 L-50,85 Q0,75 50,85 Z" fill="#140f1f"/>
+    <path d="M-45,82 Q0,65 45,82 Q0,70 -45,82 Z" fill="#edd0cb"/>
+    <path d="M0,-20 L-30,30 Q0,20 30,30 Z" fill="#edd0cb"/>
+  </g>
+
+  <!-- Right Midground Pine (Behind & to the right of cabin) -->
+  <g transform="translate(740, 560) scale(0.75)">
+    <rect x="-9" y="240" width="18" height="60" fill="#0b0813"/>
+    <path d="M0,160 L-115,245 Q0,228 115,245 Z" fill="#130e1d"/>
+    <path d="M-110,240 Q0,212 110,240 Q0,220 -110,240 Z" fill="#84658a"/>
+    <path d="M0,110 L-95,190 Q0,175 95,190 Z" fill="#130e1d"/>
+    <path d="M-90,185 Q0,160 90,185 Q0,168 -90,185 Z" fill="#a87f98"/>
+    <path d="M0,60 L-75,135 Q0,120 75,135 Z" fill="#130e1d"/>
+    <path d="M-70,132 Q0,110 70,132 Q0,116 -70,132 Z" fill="#c7969a"/>
+    <path d="M0,10 L-55,80 Q0,68 55,80 Z" fill="#130e1d"/>
+    <path d="M-50,77 Q0,58 50,77 Q0,64 -50,77 Z" fill="#e7b2a6"/>
+    <path d="M0,-30 L-35,25 Q0,15 35,25 Z" fill="#ffd5be"/>
+  </g>
+
+  <!-- Right Foreground Pine (Edges the frame on right) -->
+  <g transform="translate(930, 520) scale(1.1)">
+    <rect x="-12" y="250" width="24" height="110" fill="#09060d"/>
+    <!-- Lowest Heavy Branches -->
+    <path d="M0,200 L-135,295 Q0,270 135,295 Z" fill="#0b0814"/>
+    <path d="M-130,290 Q0,250 130,290 Q0,265 -130,290 Z" fill="#4d3b61"/>
+    <path d="M0,150 L-115,240 Q0,220 115,240 Z" fill="#0b0814"/>
+    <path d="M-110,235 Q0,200 110,235 Q0,212 -110,235 Z" fill="#674c72"/>
+    <path d="M0,100 L-95,185 Q0,165 95,185 Z" fill="#0b0814"/>
+    <path d="M-90,180 Q0,150 90,180 Q0,160 -90,180 Z" fill="#8f6382"/>
+    <path d="M0,50 L-75,130 Q0,115 75,130 Z" fill="#0b0814"/>
+    <path d="M-70,126 Q0,100 70,126 Q0,108 -70,126 Z" fill="#ba7c8e"/>
+    <path d="M0,5 L-55,75 Q0,60 55,75 Z" fill="#0b0814"/>
+    <path d="M-50,72 Q0,48 50,72 Q0,56 -50,72 Z" fill="#e29b95"/>
+    <path d="M0,-35 L-35,20 Q0,10 35,20 Z" fill="#f8c3ab"/>
+  </g>
+
+  <!-- Small Cute Pine near Cabin Porch -->
+  <g transform="translate(355, 755) scale(0.38)">
+    <rect x="-8" y="160" width="16" height="50" fill="#0d0508"/>
+    <path d="M0,110 L-70,170 Q0,155 70,170 Z" fill="#180b12"/>
+    <path d="M-65,166 Q0,140 65,166 Z" fill="#ffb471"/>
+    <path d="M0,60 L-55,115 Q0,100 55,115 Z" fill="#180b12"/>
+    <path d="M-50,112 Q0,90 50,112 Z" fill="#ffd199"/>
+    <path d="M0,15 L-40,65 Q0,55 40,65 Z" fill="#fff0cb"/>
+    <path d="M0,-25 L-25,20 Q0,10 25,20 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Wooden Fence Posts in Snow (Mid-ground Left) -->
+  <g stroke="#1b101c" stroke-width="4.5" stroke-linecap="round">
+    <line x1="220" y1="760" x2="218" y2="785"/>
+    <line x1="255" y1="766" x2="254" y2="795"/>
+    <line x1="290" y1="775" x2="290" y2="805"/>
+    <!-- Wire / Rails -->
+    <path d="M218,768 Q236,774 254,774 T290,784" stroke="#2c1a2c" stroke-width="2" fill="none"/>
+    <path d="M218,778 Q236,784 254,784 T290,795" stroke="#2c1a2c" stroke-width="2" fill="none"/>
+  </g>
+  <!-- Snow mounds on fence posts -->
+  <ellipse cx="219" cy="760" rx="4.5" ry="3" fill="#ffe7d6"/>
+  <ellipse cx="255" cy="766" rx="4.5" ry="3" fill="#ffd5c2"/>
+  <ellipse cx="290" cy="775" rx="4.5" ry="3" fill="#f4b7a9"/>
+
+  <!-- ================= SPARKLING SNOW PARTICLES & DUSK STARS ================= -->
+  <!-- Early Evening Stars in Upper Indigo Sky -->
+  <g fill="#ffffff">
+    <circle cx="180" cy="80" r="1.5" opacity="0.8"/>
+    <circle cx="280" cy="110" r="1" opacity="0.6"/>
+    <circle cx="120" cy="150" r="1.2" opacity="0.5"/>
+    <circle cx="390" cy="70" r="2" opacity="0.85" filter="url(#softGlow)"/>
+    <circle cx="750" cy="85" r="1.5" opacity="0.7"/>
+    <circle cx="860" cy="120" r="2" opacity="0.9" filter="url(#softGlow)"/>
+    <circle cx="940" cy="75" r="1.2" opacity="0.6"/>
+    <circle cx="670" cy="50" r="1" opacity="0.5"/>
+    <circle cx="480" cy="40" r="1.8" opacity="0.75"/>
+  </g>
+
+  <!-- Floating Ambient Snow Flakes & Sunset Glimmers -->
+  <g fill="#fff6ea">
+    <!-- Golden flecks in the window glow cone -->
+    <circle cx="480" cy="740" r="2" opacity="0.9" filter="url(#softGlow)"/>
+    <circle cx="440" cy="770" r="2.5" opacity="0.95" filter="url(#softGlow)"/>
+    <circle cx="510" cy="760" r="1.8" opacity="0.8"/>
+    <circle cx="465" cy="795" r="2.2" opacity="0.85"/>
+    <circle cx="420" cy="750" r="1.5" opacity="0.75"/>
+    <circle cx="530" cy="785" r="1.5" opacity="0.7"/>
+    <circle cx="390" cy="790" r="2" opacity="0.8"/>
+    <circle cx="475" cy="820" r="2" opacity="0.7"/>
+    <circle cx="550" cy="810" r="1.8" opacity="0.6"/>
+
+    <!-- Gentle drifts across the cold landscape -->
+    <circle cx="220" cy="670" r="1.5" opacity="0.5"/>
+    <circle cx="270" cy="710" r="2" opacity="0.6"/>
+    <circle cx="160" cy="810" r="2.5" opacity="0.5"/>
+    <circle cx="310" cy="840" r="1.8" opacity="0.6"/>
+    <circle cx="190" cy="910" r="3" opacity="0.4"/>
+    <circle cx="360" cy="890" r="2" opacity="0.5"/>
+    <circle cx="630" cy="860" r="2" opacity="0.6"/>
+    <circle cx="720" cy="820" r="2.5" opacity="0.4"/>
+    <circle cx="810" cy="770" r="1.8" opacity="0.5"/>
+    <circle cx="860" cy="860" r="2.2" opacity="0.4"/>
+    <circle cx="750" cy="920" r="3" opacity="0.4"/>
+    <circle cx="630" cy="940" r="2" opacity="0.5"/>
+    <circle cx="910" cy="950" r="2.5" opacity="0.3"/>
+    <circle cx="820" cy="990" r="3" opacity="0.3"/>
+    <circle cx="430" cy="950" r="2.5" opacity="0.4"/>
+    <circle cx="520" cy="920" r="2" opacity="0.5"/>
+    <circle cx="300" cy="960" r="2.5" opacity="0.3"/>
+    <circle cx="110" cy="950" r="3" opacity="0.3"/>
+  </g>
+
+  <!-- Window Cross Sparkle (Warm lens flare accent) -->
+  <path d="M432,704 L432,684 M432,704 L432,724 M432,704 L412,704 M432,704 L452,704" 
+        stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.75" filter="url(#softGlow)"/>
+  <circle cx="432" cy="704" r="3" fill="#ffffff" filter="url(#softGlow)"/>
+
+</svg>

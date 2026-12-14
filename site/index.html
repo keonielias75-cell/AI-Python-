@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen AI — Math, Drawings & Code</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Math + code highlighting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <span>Lumen AI</span>
+      </div>
+
+      <button class="new-chat" id="newChatBtn">
+        <span>＋</span> New chat
+      </button>
+
+      <div class="history-label">Recent</div>
+      <nav class="history" id="history"></nav>
+
+      <div class="sidebar-footer">
+        <button class="ghost-btn" id="settingsBtn">⚙ Settings</button>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <button class="icon-btn theme-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+      </header>
+
+      <section class="chat" id="chat">
+        <!-- Welcome screen (shown when chat is empty) -->
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo">✦</div>
+          <h1>What can I help you with?</h1>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <!-- ============ COMPOSER ============ -->
+      <footer class="composer-wrap">
+        <div class="attachments" id="attachments"></div>
+        <form class="composer" id="composer">
+          <label class="icon-btn attach" title="Attach an image (e.g. a photo of your homework)">
+            📎
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/gif,image/webp" hidden />
+          </label>
+          <textarea id="input" rows="1" placeholder="Ask me anything…" autocomplete="off"></textarea>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send">➤</button>
+        </form>
+        <p class="hint">Lumen can make mistakes — double-check important answers. <kbd>Enter</kbd> to send, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ============ SETTINGS MODAL ============ -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-labelledby="settingsTitle">
+      <!-- First view: a single "Get More Help" button -->
+      <div id="helpStart">
+        <h2 id="settingsTitle">Need a hand?</h2>
+        <p class="muted">Not sure how to use Lumen? We can walk you through it.</p>
+        <div class="modal-actions">
+          <button class="ghost-btn" id="closeHelp">Close</button>
+          <div class="spacer"></div>
+          <button class="primary-btn" id="getHelpBtn">Get More Help</button>
+        </div>
+      </div>
+
+      <!-- Shown after "Get More Help" is clicked -->
+      <div id="helpMore" hidden>
+        <h2>How to use Lumen</h2>
+        <ul class="help-list">
+          <li><strong>Math:</strong> type a problem, like <code>solve 3x + 2 = 11</code>, and you get the steps and the answer.</li>
+          <li><strong>Drawings:</strong> describe a picture, like <code>draw a sunset over the sea</code>.</li>
+          <li><strong>Code:</strong> ask for a program, like <code>write a python function to reverse a list</code>.</li>
+          <li><strong>Photos:</strong> attach a picture of your homework and ask about it.</li>
+          <li><strong>Chats:</strong> click <em>＋ New chat</em> to start fresh; your past chats are listed under <em>Recent</em>.</li>
+        </ul>
+        <div class="modal-actions">
+          <button class="ghost-btn" id="helpBack">Back</button>
+          <div class="spacer"></div>
+          <button class="primary-btn" id="helpDone">Done</button>
+        </div>
+      </div>
+
+      <!-- The old settings form, kept hidden so the app's code still finds it -->
+      <div id="settingsForm" hidden>
+      <label class="field" hidden>
+        <span>Anthropic API key</span>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Response depth</span>
+        <select id="effortInput">
+          <option value="low">Fast</option>
+          <option value="medium" selected>Balanced</option>
+          <option value="high">Thorough</option>
+        </select>
+      </label>
+      <label class="field check">
+        <input type="checkbox" id="autoRunInput" checked />
+        <span>Run code automatically and print the output under it</span>
+      </label>
+      <div class="modal-actions">
+        <button class="ghost-btn danger" id="clearAllBtn">Delete all chats</button>
+        <div class="spacer"></div>
+        <button class="ghost-btn" id="cancelSettings">Cancel</button>
+        <button class="primary-btn" id="saveSettings">Save</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries: markdown, sanitizing, code highlighting, math -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+
+  <!-- App (classic scripts, so the page also works when opened straight from a file) -->
+  <script src="sketch-list.js" defer></script>
+  <script src="solver.js" defer></script>
+  <script src="runner.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

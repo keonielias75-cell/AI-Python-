@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Separate copies / other repos inside this folder
+AI Python /
+Lumen AI Orginal  OG/

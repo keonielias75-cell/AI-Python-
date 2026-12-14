@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Helper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>AI Helper</h1>
+    <nav id="modes">
+      {% for key, m in modes.items() %}
+        <button class="mode{% if loop.first %} active{% endif %}" data-mode="{{ key }}">
+          {{ m.icon }} {{ m.name }}
+        </button>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main id="chat">
+    <div class="msg assistant">Hi! Pick a mode above and ask me anything.</div>
+  </main>
+
+  <form id="form">
+    <textarea id="input" rows="1" placeholder="Type a message… (Enter to send)" required></textarea>
+    <button type="submit" id="send">Send</button>
+  </form>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Sky & Atmosphere Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020514" />
+      <stop offset="40%" stop-color="#07132c" />
+      <stop offset="75%" stop-color="#0d2246" />
+      <stop offset="100%" stop-color="#153358" />
+    </linearGradient>
+
+    <radialGradient id="nebulaGlow" cx="60%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#1d3557" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#0f2038" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#050b18" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Moon Gradients & Glow -->
+    <radialGradient id="moonGlowOuter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.4" />
+      <stop offset="30%" stop-color="#64b5f6" stop-opacity="0.15" />
+      <stop offset="70%" stop-color="#0d2b45" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#0d2b45" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="moonGlowCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#f0fdf4" />
+      <stop offset="85%" stop-color="#cffafe" />
+      <stop offset="100%" stop-color="#a5f3fc" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Sea Gradients -->
+    <linearGradient id="seaBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#081b33" />
+      <stop offset="40%" stop-color="#061c38" />
+      <stop offset="75%" stop-color="#072847" />
+      <stop offset="100%" stop-color="#0a385c" />
+    </linearGradient>
+
+    <!-- Wave Lip & Water Transparency -->
+    <linearGradient id="waveLip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#05192d" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#006478" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#05b292" stop-opacity="0.95"/>
+      <stop offset="80%" stop-color="#5eead4" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#082a4a" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Sand & Beach Gradients -->
+    <linearGradient id="sandGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#0c1626" />
+      <stop offset="30%" stop-color="#161b26" />
+      <stop offset="70%" stop-color="#1c1f24" />
+      <stop offset="100%" stop-color="#0f131a" />
+    </linearGradient>
+
+    <linearGradient id="wetSandReflection" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c233c" stop-opacity="0.7"/>
+      <stop offset="35%" stop-color="#134e5e" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#2a6f7a" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Moonlight Reflection Gradient -->
+    <linearGradient id="lightPath" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="30%" stop-color="#a5f3fc" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Filters for Glow and Blur -->
+    <filter id="blurFast" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <filter id="blurMedium" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="blurGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28" />
+    </filter>
+    <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" />
+    </filter>
+  </defs>
+
+  <!-- ================= SKY ================= -->
+  <rect width="1024" height="1024" fill="url(#skyGrad)" />
+  <rect width="1024" height="600" fill="url(#nebulaGlow)" />
+
+  <!-- Distant Stars (Varying opacities, sizes, and colors) -->
+  <g id="stars">
+    <!-- Small Dim Stars -->
+    <circle cx="85" cy="74" r="0.8" fill="#e0f2fe" opacity="0.6"/>
+    <circle cx="140" cy="180" r="1.2" fill="#bae6fd" opacity="0.5"/>
+    <circle cx="230" cy="85" r="0.7" fill="#ffffff" opacity="0.7"/>
+    <circle cx="310" cy="140" r="1.5" fill="#f0f9ff" opacity="0.6"/>
+    <circle cx="380" cy="65" r="0.9" fill="#e0f2fe" opacity="0.4"/>
+    <circle cx="490" cy="110" r="1.1" fill="#bae6fd" opacity="0.7"/>
+    <circle cx="530" cy="45" r="0.8" fill="#ffffff" opacity="0.5"/>
+    <circle cx="620" cy="80" r="1.3" fill="#e0f2fe" opacity="0.6"/>
+    <circle cx="780" cy="70" r="1" fill="#ffffff" opacity="0.7"/>
+    <circle cx="860" cy="130" r="0.8" fill="#bae6fd" opacity="0.5"/>
+    <circle cx="940" cy="90" r="1.4" fill="#f0f9ff" opacity="0.8"/>
+    <circle cx="90" cy="240" r="1.1" fill="#bae6fd" opacity="0.6"/>
+    <circle cx="180" cy="300" r="0.8" fill="#ffffff" opacity="0.4"/>
+    <circle cx="270" cy="220" r="1.3" fill="#e0f2fe" opacity="0.7"/>
+    <circle cx="360" cy="270" r="0.9" fill="#ffffff" opacity="0.5"/>
+    <circle cx="430" cy="190" r="1.5" fill="#f0f9ff" opacity="0.7"/>
+    <circle cx="510" cy="280" r="0.7" fill="#e0f2fe" opacity="0.4"/>
+    <circle cx="600" cy="230" r="1.2" fill="#bae6fd" opacity="0.6"/>
+    <circle cx="790" cy="250" r="1" fill="#ffffff" opacity="0.5"/>
+    <circle cx="890" cy="290" r="1.2" fill="#e0f2fe" opacity="0.7"/>
+    <circle cx="970" cy="210" r="0.8" fill="#ffffff" opacity="0.6"/>
+    <circle cx="50" cy="380" r="1.2" fill="#bae6fd" opacity="0.4"/>
+    <circle cx="130" cy="420" r="0.7" fill="#ffffff" opacity="0.5"/>
+    <circle cx="220" cy="390" r="1" fill="#e0f2fe" opacity="0.6"/>
+    <circle cx="340" cy="360" r="0.8" fill="#f0f9ff" opacity="0.5"/>
+    <circle cx="470" cy="370" r="1.3" fill="#bae6fd" opacity="0.4"/>
+    <circle cx="830" cy="380" r="0.9" fill="#ffffff" opacity="0.6"/>
+    <circle cx="920" cy="400" r="1.1" fill="#e0f2fe" opacity="0.5"/>
+    <circle cx="50" cy="130" r="1" fill="#ffffff" opacity="0.5"/>
+    <circle cx="720" cy="150" r="0.9" fill="#e0f2fe" opacity="0.6"/>
+
+    <!-- Bright Twinkle Stars with Cross Flares -->
+    <g transform="translate(190, 110)">
+      <line x1="-5" y1="0" x2="5" y2="0" stroke="#ffffff" stroke-width="0.8" opacity="0.8" />
+      <line x1="0" y1="-5" x2="0" y2="5" stroke="#ffffff" stroke-width="0.8" opacity="0.8" />
+      <circle cx="0" cy="0" r="1.8" fill="#ffffff" filter="url(#starGlow)" />
+    </g>
+    <g transform="translate(450, 80)">
+      <line x1="-4" y1="0" x2="4" y2="0" stroke="#e0f2fe" stroke-width="0.7" opacity="0.7" />
+      <line x1="0" y1="-4" x2="0" y2="4" stroke="#e0f2fe" stroke-width="0.7" opacity="0.7" />
+      <circle cx="0" cy="0" r="1.5" fill="#ffffff" />
+    </g>
+    <g transform="translate(840, 60)">
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#ffffff" stroke-width="0.8" opacity="0.8" />
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#ffffff" stroke-width="0.8" opacity="0.8" />
+      <circle cx="0" cy="0" r="2" fill="#ffffff" filter="url(#starGlow)" />
+    </g>
+    <g transform="translate(290, 260)">
+      <circle cx="0" cy="0" r="1.5" fill="#bae6fd" filter="url(#starGlow)"/>
+    </g>
+  </g>
+
+  <!-- Deep Sky Night Clouds / Mist -->
+  <path d="M-50,280 Q120,240 320,270 T700,230 T1080,260 L1080,380 L-50,380 Z" fill="#091830" opacity="0.35" filter="url(#blurMedium)"/>
+  <path d="M-20,180 Q220,130 520,170 T1050,150 L1050,260 L-20,260 Z" fill="#061224" opacity="0.4" filter="url(#blurMedium)"/>
+
+  <!-- ================= THE MOON ================= -->
+  <!-- Moon Outer Glows -->
+  <circle cx="700" cy="180" r="180" fill="url(#moonGlowOuter)" filter="url(#blurGlow)" />
+  <circle cx="700" cy="180" r="70" fill="url(#moonGlowCore)" filter="url(#blurMedium)" opacity="0.7" />
+  
+  <!-- Moon Core Body -->
+  <circle cx="700" cy="180" r="38" fill="#f8fafc" />
+  <circle cx="700" cy="180" r="38" fill="url(#moonGlowCore)" />
+
+  <!-- Soft Maria (Craters / Surface Markings on Moon) -->
+  <g fill="#94a3b8" opacity="0.22">
+    <ellipse cx="692" cy="172" rx="11" ry="8" transform="rotate(-15, 692, 172)"/>
+    <ellipse cx="712" cy="184" rx="9" ry="12" transform="rotate(25, 712, 184)"/>
+    <ellipse cx="695" cy="192" rx="14" ry="7" transform="rotate(5, 695, 192)"/>
+    <circle cx="684" cy="182" r="5"/>
+    <circle cx="715" cy="168" r="6"/>
+  </g>
+
+  <!-- Wispy Cloud crossing the Moon -->
+  <path d="M580,205 C640,185 680,215 740,195 C780,180 830,190 870,185 C820,200 770,205 730,220 C670,230 620,225 580,205 Z" fill="#0b1b36" opacity="0.55" filter="url(#blurFast)" />
+  <path d="M640,175 C680,165 720,180 770,170 C745,178 705,182 670,185 C655,185 645,180 640,175 Z" fill="#e0f2fe" opacity="0.3" filter="url(#blurFast)" />
+
+  <!-- ================= OCEAN & HORIZON ================= -->
+  <!-- Distant Horizon Sea Base -->
+  <rect x="0" y="460" width="1024" height="200" fill="url(#seaBase)" />
+
+  <!-- Distant Haze Layer at Horizon -->
+  <rect x="0" y="458" width="1024" height="15" fill="#132b4a" opacity="0.7" filter="url(#blurFast)"/>
+  <line x1="0" y1="460" x2="1024" y2="460" stroke="#0a182a" stroke-width="1.5" />
+
+  <!-- Moon Reflection Cone in Deep Water -->
+  <polygon points="695,460 705,460 760,650 630,650" fill="url(#lightPath)" opacity="0.4" filter="url(#blurFast)"/>
+
+  <!-- Distant Water Rhythms / Calm Swell Lines -->
+  <g stroke="#38bdf8" stroke-opacity="0.25" stroke-linecap="round">
+    <line x1="680" y1="465" x2="720" y2="465" stroke-width="1.2" />
+    <line x1="660" y1="471" x2="735" y2="471" stroke-width="1.5" stroke-opacity="0.35" />
+    <line x1="640" y1="478" x2="750" y2="478" stroke-width="1.5" stroke-opacity="0.4" />
+    <line x1="625" y1="486" x2="765" y2="486" stroke-width="2" stroke-opacity="0.45" />
+    <line x1="600" y1="495" x2="780" y2="495" stroke-width="2.2" stroke-opacity="0.5" />
+    <line x1="570" y1="506" x2="800" y2="506" stroke-width="2.5" stroke-opacity="0.55" />
+    <line x1="540" y1="518" x2="820" y2="518" stroke-width="3" stroke-opacity="0.6" />
+    <line x1="500" y1="532" x2="850" y2="532" stroke-width="3" stroke-opacity="0.6" />
+    <!-- Secondary non-illuminated wave crests in distance -->
+    <path d="M0,475 Q250,470 500,476 T1024,473" stroke="#0e2a4a" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M0,490 Q200,485 550,492 T1024,488" stroke="#0c233f" stroke-width="2.5" fill="none" opacity="0.6"/>
+    <path d="M0,510 Q350,503 700,512 T1024,507" stroke="#081d36" stroke-width="2.5" fill="none" opacity="0.7"/>
+    <path d="M0,530 Q280,522 620,531 T1024,526" stroke="#06182e" stroke-width="3" fill="none" opacity="0.8"/>
+  </g>
+
+  <!-- Distant Wave Shimmer / Moon Glitter Center -->
+  <g stroke="#ffffff" stroke-linecap="round" opacity="0.75">
+    <ellipse cx="698" cy="466" rx="8" ry="0.6" fill="#ffffff" />
+    <ellipse cx="702" cy="473" rx="14" ry="0.8" fill="#ffffff" />
+    <ellipse cx="695" cy="480" rx="19" ry="0.9" fill="#ffffff" />
+    <ellipse cx="705" cy="488" rx="25" ry="1" fill="#f0fdf4" />
+    <ellipse cx="692" cy="497" rx="33" ry="1.2" fill="#e0f2fe" />
+    <ellipse cx="708" cy="508" rx="42" ry="1.4" fill="#e0f2fe" />
+    <ellipse cx="690" cy="520" rx="55" ry="1.6" fill="#cffafe" />
+    <ellipse cx="710" cy="533" rx="68" ry="1.8" fill="#cffafe" />
+  </g>
+
+  <!-- ================= MIDGROUND ROLLING SURF WAVE ================= -->
+  <!-- Wave Shadow / Trough -->
+  <path d="M-20,580 Q200,550 550,565 T1040,545 L1040,640 L-20,640 Z" fill="#031326" />
+
+  <!-- Main Wave Face Profile (Curving translucent wall) -->
+  <path d="M-20,620 C180,580 420,560 680,565 C850,568 960,555 1040,545 L1040,630 C940,645 780,660 550,650 C320,640 120,655 -20,670 Z" fill="url(#waveLip)" />
+
+  <!-- Internal Wave Bioluminescence / Light Tube -->
+  <path d="M350,605 C480,580 620,580 750,585 C840,588 950,575 1020,560 C950,590 820,615 680,615 C520,615 420,610 350,605 Z" fill="#2dd4bf" opacity="0.45" filter="url(#blurFast)"/>
+  
+  <path d="M560,595 C630,585 710,585 780,590 C720,605 640,610 560,595 Z" fill="#a7f3d0" opacity="0.7" filter="url(#blurFast)"/>
+
+  <!-- Moon Highlight Peak on Breaker Crest -->
+  <path d="M520,580 Q680,565 820,572 Q680,590 520,580 Z" fill="#ffffff" opacity="0.6" filter="url(#blurFast)" />
+
+  <!-- Wave Crest Curl & Exploding White Foam -->
+  <!-- Foam Backing -->
+  <path d="M-20,625 C80,610 160,595 250,590 C340,585 410,595 480,580 C560,565 650,560 740,565 C820,570 910,555 1040,540 L1040,558 C920,572 830,585 750,580 C670,575 580,585 500,598 C420,610 330,605 240,615 C140,625 50,635 -20,645 Z" fill="#0f3b59" />
+
+  <!-- Lacy Churning Foam & Splashes -->
+  <g fill="#e0f2fe" opacity="0.85">
+    <!-- Outer chaotic foam spray -->
+    <path d="M180,605 Q200,595 230,600 Q260,590 280,602 Q310,595 340,600 Q380,588 420,595 Q450,580 490,588 Q530,575 580,578 Q630,568 670,572 Q720,563 770,570 Q820,560 860,568 Q920,552 980,560 L970,566 Q910,560 850,574 Q800,568 750,578 Q700,575 650,582 Q590,582 540,592 Q480,595 430,605 Q370,602 320,612 Q260,610 210,618 Z"/>
+    <!-- Intense White Peaks along Foam Line -->
+    <path d="M440,586 C520,570 620,565 720,568 C800,570 880,558 950,558 C880,568 810,580 720,578 C630,576 530,585 440,596 Z" fill="#ffffff" />
+    <!-- Foam Droplets / Ocean Spray -->
+    <circle cx="460" cy="578" r="1.5"/>
+    <circle cx="510" cy="568" r="2"/>
+    <circle cx="550" cy="562" r="1.2"/>
+    <circle cx="580" cy="565" r="2.5"/>
+    <circle cx="630" cy="558" r="1.8"/>
+    <circle cx="670" cy="555" r="3"/>
+    <circle cx="700" cy="552" r="2"/>
+    <circle cx="730" cy="558" r="2.5"/>
+    <circle cx="760" cy="550" r="1.5"/>
+    <circle cx="810" cy="555" r="2.2"/>
+    <circle cx="850" cy="548" r="1.7"/>
+    <circle cx="890" cy="545" r="2"/>
+  </g>
+
+  <!-- ================= FOREGROUND: BEACH & SHORELINE ================= -->
+  <!-- Wet Sand Base (The flat sweep of shore) -->
+  <path d="M-20,660 Q250,650 550,670 T1040,650 L1040,1040 L-20,1040 Z" fill="url(#sandGrad)" />
+
+  <!-- Mirrorlike Wet Sand Gradient (Reflecting Night Sky & Moon) -->
+  <path d="M-20,680 C200,670 450,680 650,710 C850,740 950,720 1040,700 L1040,940 C920,950 780,920 620,890 C400,850 180,880 -20,870 Z" fill="url(#wetSandReflection)" />
+
+  <!-- Moon Reflection Spread on Wet Sand -->
+  <g filter="url(#blurFast)">
+    <!-- Vertical Shimmer Trail on Glossy Flat Sand -->
+    <path d="M680,680 Q710,740 690,820 Q670,880 650,960 L620,960 Q640,880 660,820 Q680,740 660,680 Z" fill="#67e8f9" opacity="0.25" />
+    <path d="M690,700 Q715,760 700,830 Q685,890 665,950 L645,950 Q665,890 680,830 Q695,760 675,700 Z" fill="#ffffff" opacity="0.35" />
+    <ellipse cx="685" cy="740" rx="45" ry="6" fill="#e0f2fe" opacity="0.4" />
+    <ellipse cx="675" cy="790" rx="70" ry="8" fill="#a5f3fc" opacity="0.3" />
+    <ellipse cx="660" cy="850" rx="90" ry="10" fill="#38bdf8" opacity="0.2" />
+  </g>
+
+  <!-- Up-shore Water Sheet / Wave Swash Rolling In -->
+  <!-- Thin film of transparent advancing shallow water -->
+  <path d="M-20,720 Q220,695 500,725 T1040,710 L1040,780 Q800,815 480,780 T-20,810 Z" fill="#0d3351" opacity="0.6" />
+  <path d="M-20,750 Q280,735 580,765 T1040,745 L1040,775 Q750,810 420,785 T-20,800 Z" fill="#144d6b" opacity="0.4" />
+
+  <!-- Leading Foam Swash Edge (Scalloped, Organic Curves) -->
+  <!-- Swash Outline 1 (Higher on beach, fading out) -->
+  <path d="M30,865 Q120,845 220,855 Q320,865 420,840 Q520,815 630,835 Q740,855 840,830 Q920,810 1040,825" stroke="#4ade80" stroke-width="1.5" stroke-opacity="0.3" fill="none" filter="url(#blurFast)" /> 
+  <path d="M-10,870 C90,850 180,870 280,865 C380,860 460,835 560,840 C660,845 760,865 860,840 C930,825 980,830 1040,835 L1040,842 C970,838 920,832 850,848 C750,872 650,853 550,847 C450,842 370,868 270,872 C170,877 80,858 -10,877 Z" fill="#cffafe" opacity="0.5" />
+
+  <!-- Bioluminescent Micro-Glow in Shore Foam -->
+  <g fill="#2dd4bf" opacity="0.75" filter="url(#blurFast)">
+    <circle cx="150" cy="860" r="3"/>
+    <circle cx="280" cy="868" r="2.5"/>
+    <circle cx="390" cy="848" r="4"/>
+    <circle cx="510" cy="838" r="3.5"/>
+    <circle cx="600" cy="842" r="3"/>
+    <circle cx="670" cy="852" r="4.5"/>
+    <circle cx="730" cy="850" r="3"/>
+    <circle cx="820" cy="845" r="2.5"/>
+    <circle cx="910" cy="832" r="3"/>
+  </g>
+
+  <!-- Swash Outline 2 (Main active rushing foam border) -->
+  <path d="M-20,800 Q150,775 320,795 Q480,815 650,780 Q820,750 1040,785 L1040,800 Q810,765 640,795 Q470,830 310,810 Q140,790 -20,815 Z" fill="#e0f2fe" opacity="0.75" />
+  
+  <path d="M-20,802 Q150,778 320,797 Q480,817 650,782 Q820,753 1040,788" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.9" />
+
+  <!-- Intricate Foam Lace Bubbles / Reticulation Netting -->
+  <g stroke="#a5f3fc" stroke-width="0.8" fill="none" opacity="0.45">
+    <!-- Bubble cluster left -->
+    <path d="M80,805 C100,795 120,810 140,800 C160,790 170,805 190,800" />
+    <ellipse cx="110" cy="805" rx="8" ry="4" />
+    <ellipse cx="135" cy="803" rx="12" ry="5" />
+    <ellipse cx="165" cy="806" rx="9" ry="4" />
+    <ellipse cx="230" cy="815" rx="15" ry="6" />
+    <ellipse cx="260" cy="818" rx="10" ry="5" />
+
+    <!-- Bubble cluster center (illuminated) -->
+    <ellipse cx="610" cy="802" rx="18" ry="6" stroke="#ffffff" stroke-opacity="0.8" />
+    <ellipse cx="640" cy="798" rx="14" ry="5" stroke="#ffffff" stroke-opacity="0.8" />
+    <ellipse cx="670" cy="795" rx="20" ry="7" stroke="#ffffff" stroke-opacity="0.9" />
+    <ellipse cx="705" cy="792" rx="16" ry="6" stroke="#ffffff" stroke-opacity="0.8" />
+    <ellipse cx="735" cy="785" rx="12" ry="4" stroke="#ffffff" stroke-opacity="0.7" />
+    <!-- Secondary inner lacework -->
+    <path d="M590,805 Q630,795 670,792 T750,785" stroke="#ffffff" stroke-opacity="0.6"/>
+    <ellipse cx="650" cy="810" rx="22" ry="5"/>
+    <ellipse cx="685" cy="808" rx="25" ry="6"/>
+
+    <!-- Bubble cluster right -->
+    <ellipse cx="850" cy="775" rx="14" ry="5" />
+    <ellipse cx="880" cy="778" rx="18" ry="6" />
+    <ellipse cx="915" cy="780" rx="12" ry="4" />
+  </g>
+
+  <!-- Dry Sandy Foreground Slope -->
+  <path d="M-20,915 Q250,890 550,935 T1040,900 L1040,1040 L-20,1040 Z" fill="#080c14" />
+  <path d="M-20,950 Q300,930 650,965 T1040,940 L1040,1040 L-20,1040 Z" fill="#05070a" />
+
+  <!-- Footprint / Dune Sand Dimples in Forefront -->
+  <g fill="#020305" opacity="0.6">
+    <ellipse cx="340" cy="955" rx="18" ry="5" transform="rotate(-5, 340, 955)"/>
+    <ellipse cx="380" cy="970" rx="16" ry="4" transform="rotate(8, 380, 970)"/>
+    <ellipse cx="520" cy="980" rx="25" ry="6" transform="rotate(-2, 520, 980)"/>
+    <ellipse cx="740" cy="960" rx="22" ry="5" transform="rotate(6, 740, 960)"/>
+    <ellipse cx="820" cy="985" rx="30" ry="7" transform="rotate(-4, 820, 985)"/>
+  </g>
+
+  <!-- Sparse Coastal Beach Grass / Sea Oats (Bottom Right Silhouettes) -->
+  <g stroke="#03070d" stroke-width="2" stroke-linecap="round" fill="none">
+    <!-- Cluster 1 -->
+    <path d="M920,1030 Q915,970 890,930 Q880,910 860,895" />
+    <path d="M925,1030 Q930,960 920,915 Q910,885 885,870" />
+    <path d="M935,1035 Q945,975 950,930 Q955,900 935,880" />
+    <path d="M940,1030 Q960,980 975,945 Q990,920 1005,910" />
+    <path d="M915,1030 Q900,980 870,950" />
+    <!-- Oat Heads -->
+    <ellipse cx="860" cy="895" rx="2" ry="6" transform="rotate(-35, 860, 895)" fill="#03070d"/>
+    <ellipse cx="885" cy="870" rx="2" ry="6" transform="rotate(-25, 885, 870)" fill="#03070d"/>
+    <ellipse cx="935" cy="880" rx="2" ry="6" transform="rotate(15, 935, 880)" fill="#03070d"/>
+  </g>
+
+  <!-- ================= SILHOUETTED TROPICAL FLORA (FRAMING) ================= -->
+  <!-- Coastal Rocks / Boulder on Edge of Water (Right Midground) -->
+  <path d="M930,680 Q970,640 1000,645 Q1035,650 1045,670 L1045,740 Q990,750 940,730 Q915,705 930,680 Z" fill="#040912" />
+  <path d="M950,685 C975,655 995,660 1025,675 L1020,725 C980,730 960,715 950,685 Z" fill="#091524" opacity="0.4" />
+  <!-- Wet Rock Moon Sheen -->
+  <path d="M955,675 Q975,660 990,665" stroke="#93c5fd" stroke-width="1.5" fill="none" opacity="0.5" filter="url(#blurFast)"/>
+
+  <!-- Left Foreground Coconut Palm Trees (Dramatic Framing Silhouettes) -->
+  <g fill="#020408">
+    <!-- Trunk 1 (Sweeping Arched Palm) -->
+    <path d="M-30,750 C10,650 60,530 65,400 C70,300 50,210 20,130 L45,126 C75,205 98,298 92,402 C86,534 32,658 -5,754 Z" />
+
+    <!-- Trunk Rings / Texture -->
+    <g stroke="#08101d" stroke-width="1.8" opacity="0.6">
+      <line x1="16" y1="670" x2="33" y2="674" />
+      <line x1="32" y1="610" x2="48" y2="613" />
+      <line x1="47" y1="550" x2="62" y2="552" />
+      <line x1="58" y1="480" x2="74" y2="481" />
+      <line x1="68" y1="410" x2="82" y2="409" />
+      <line x1="68" y1="330" x2="80" y2="327" />
+      <line x1="58" y1="250" x2="69" y2="245" />
+      <line x1="42" y1="180" x2="52" y2="174" />
+    </g>
+
+    <!-- Trunk 2 (Secondary smaller, steeper trunk) -->
+    <path d="M-40,680 C-10,580 0,460 -15,310 L5,308 C22,460 12,582 -18,682 Z" />
+
+    <!-- Coconuts at Crown -->
+    <circle cx="38" cy="142" r="10"/>
+    <circle cx="48" cy="147" r="9"/>
+    <circle cx="32" cy="150" r="8.5"/>
+
+    <!-- Palm Crown 1 Fronds (Full, lush, gracefully arching leaves) -->
+    <!-- Frond 1: Arching Upper Right towards the Moon -->
+    <path d="M35,135 Q140,90 280,120 Q200,145 35,135 Z" />
+    <!-- Frond 1 Leaflets -->
+    <path d="M80,118 Q120,80 135,55 M110,113 Q160,80 180,60 M140,112 Q200,85 225,70 M170,114 Q235,90 265,80 M200,116 Q265,100 300,95 M230,118 Q290,110 330,115 M250,121 Q305,125 340,135 M220,125 Q275,145 305,165 M180,128 Q230,160 255,185 M140,132 Q185,170 205,200" stroke="#020408" stroke-width="2.2" stroke-linecap="round" />
+
+    <!-- Frond 2: Broad Crest Leaf High Left -->
+    <path d="M30,130 Q-20,40 -120,10 Q-60,70 30,130 Z" />
+    <path d="M10,105 Q-30,45 -60,25 M-5,85 Q-55,35 -90,20 M-20,70 Q-80,35 -125,25 M-40,55 Q-100,35 -150,35" stroke="#020408" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Frond 3: Hanging Drooping Right Center -->
+    <path d="M40,140 Q180,160 260,260 Q170,210 40,140 Z" />
+    <path d="M80,150 Q160,185 190,225 M110,162 Q195,200 230,250 M140,175 Q225,220 265,280 M170,195 Q245,245 285,310 M200,215 Q260,270 290,340 M225,235 Q270,300 295,370" stroke="#020408" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Frond 4: Sweeping Droop Left -->
+    <path d="M25,140 Q-40,170 -110,240 Q-40,190 25,140 Z" />
+    <path d="M0,152 Q-50,190 -75,235 M-20,163 Q-75,205 -105,255 M-45,178 Q-100,220 -130,275 M-70,198 Q-120,240 -150,295" stroke="#020408" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Frond 5: High Arch directly upward -->
+    <path d="M30,130 Q60,30 110,-30 Q80,40 30,130 Z" />
+    <path d="M40,95 Q85,45 110,10 M48,70 Q105,30 135,-5 M56,45 Q120,15 155,-15 M65,20 Q130,5 170,-20" stroke="#020408" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Frond 6: S-curve gracefully dipping toward the sea horizon -->
+    <path d="M40,145 Q130,220 180,350 Q130,260 40,145 Z" />
+    <path d="M70,175 Q130,240 145,295 M95,205 Q155,270 175,335 M120,240 Q175,305 195,375 M140,275 Q190,340 205,415" stroke="#020408" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Moonlit Rim Highlights on Edge of Palm Fronds -->
+    <g stroke="#38bdf8" stroke-width="1.2" fill="none" opacity="0.4" filter="url(#blurFast)">
+      <path d="M45,133 Q145,88 285,118" />
+      <path d="M48,138 Q185,158 265,258" />
+      <path d="M72,390 C78,310 65,220 35,130" />
+    </g>
+  </g>
+
+  <!-- Ambient Vignette & Deep Night Polish -->
+  <rect width="1024" height="1024" fill="none" stroke="#020612" stroke-width="30" opacity="0.4" />
+</svg>
